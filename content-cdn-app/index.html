@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 Madhav's Ice Cream Content Portal - East Asia</title>
+    <meta name="description" content="Premium ice cream content, recipes, and multimedia gallery from Madhav's Collection - Powered by East Asia CDN">
+    <meta name="keywords" content="ice cream content, recipes, gallery, madhav, east asia, multimedia, premium">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 50%, #9b59b6 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #3498db;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .region-badge {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .content-stats {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .content-stats:hover {
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .stats-bar {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #3498db;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .content-nav {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-button:hover, .nav-button.active {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 0.5rem;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.7rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #3498db;
+        }
+
+        .search-button {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 2rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .content-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #3498db, #2c3e50, #9b59b6);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #333;
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .content-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            text-align: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .content-title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+            color: #333;
+            line-height: 1.3;
+        }
+
+        .content-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        .content-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .content-type {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .content-stats-mini {
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .view-button {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .view-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(155, 89, 182, 0.4);
+        }
+
+        .categories-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #333;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(155, 89, 182, 0.1));
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: scale(1.05);
+            border-color: #3498db;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(155, 89, 182, 0.2));
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .category-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .category-count {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-description {
+            color: #777;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .loading {
+            text-align: center;
+            color: white;
+            font-size: 1.5rem;
+            margin: 3rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .loading::after {
+            content: '';
+            width: 30px;
+            height: 30px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error, .success {
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .error {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer h3 {
+            margin-bottom: 1rem;
+            color: #3498db;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-nav {
+                justify-content: center;
+                flex-direction: column;
+            }
+            
+            .search-box {
+                min-width: 100%;
+            }
+            
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="/" class="logo">
+                🎬 Madhav's Content Portal
+            </a>
+            <div class="header-info">
+                <div class="region-badge">
+                    📍 East Asia CDN
+                </div>
+                <div class="content-stats" id="contentStats" onclick="scrollToStats()">
+                    📊 Loading content...
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>🎬 Premium Ice Cream Content</h1>
+            <p>Discover exclusive recipes, behind-the-scenes videos, and premium ice cream content delivered from East Asia</p>
+        </div>
+
+        <div id="statsBar" class="stats-bar" style="display: none;">
+            <div class="stat-item">
+                <span class="stat-number" id="totalContent">0</span>
+                <div class="stat-label">Total Content</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="featuredContent">0</span>
+                <div class="stat-label">Featured Items</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="totalViews">0</span>
+                <div class="stat-label">Total Views</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="categoriesCount">0</span>
+                <div class="stat-label">Categories</div>
+            </div>
+        </div>
+
+        <div class="content-nav">
+            <button class="nav-button active" onclick="loadContent('featured')">Featured</button>
+            <button class="nav-button" onclick="loadContent('articles')">Articles</button>
+            <button class="nav-button" onclick="loadContent('recipes')">Recipes</button>
+            <button class="nav-button" onclick="loadContent('gallery')">Gallery</button>
+            <button class="nav-button" onclick="loadContent('videos')">Videos</button>
+            
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search content, recipes, ingredients..." onkeypress="handleSearchKeyPress(event)">
+                <button class="search-button" onclick="performSearch()">🔍 Search</button>
+            </div>
+        </div>
+
+        <div id="loadingMessage" class="loading">Loading premium content from East Asia...</div>
+        <div id="errorMessage" class="error" style="display: none;"></div>
+        <div id="successMessage" class="success" style="display: none;"></div>
+
+        <div id="contentGrid" class="content-grid" style="display: none;"></div>
+
+        <div class="categories-section" id="categoriesSection" style="display: none;">
+            <h2 class="section-title">📚 Content Categories</h2>
+            <div id="categoriesGrid" class="categories-grid"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <h3>🎬 Madhav's Premium Content Portal</h3>
+        <p>East Asia CDN • Premium multimedia content • Global content delivery</p>
+        <p>Multi-Region Azure Architecture: Traffic Manager → Front Door → Content Services</p>
+        <p>© 2025 Madhav Ice Cream Enterprise. All content rights reserved.</p>
+    </footer>
+
+    <script>
+        let currentContentType = 'featured';
+        let allContent = [];
+        let allCategories = [];
+
+        // Load content when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadContent('featured');
+            loadCategories();
+            loadStats();
+        });
+
+        async function loadContent(type) {
+            try {
+                // Update active button
+                document.querySelectorAll('.nav-button').forEach(btn => btn.classList.remove('active'));
+                event.target?.classList.add('active');
+                
+                currentContentType = type;
+                document.getElementById('loadingMessage').style.display = 'flex';
+                document.getElementById('contentGrid').style.display = 'none';
+                
+                const response = await fetch(`/api/content/${type}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    allContent = data.data;
+                    displayContent(allContent);
+                    document.getElementById('loadingMessage').style.display = 'none';
+                    document.getElementById('contentGrid').style.display = 'grid';
+                } else {
+                    showError('Failed to load ' + type + ' content');
+                }
+            } catch (error) {
+                showError('Error connecting to content portal: ' + error.message);
+            }
+        }
+
+        async function loadCategories() {
+            try {
+                const response = await fetch('/api/content/categories');
+                const data = await response.json();
+                
+                if (data.success) {
+                    allCategories = data.data;
+                    displayCategories(allCategories);
+                    document.getElementById('categoriesSection').style.display = 'block';
+                }
+            } catch (error) {
+                console.log('Error loading categories:', error);
+            }
+        }
+
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/stats');
+                const data = await response.json();
+                
+                if (data.success) {
+                    updateStats(data.data);
+                    updateContentStats(data.data);
+                    document.getElementById('statsBar').style.display = 'grid';
+                }
+            } catch (error) {
+                console.log('Error loading stats:', error);
+            }
+        }
+
+        function updateStats(stats) {
+            document.getElementById('totalContent').textContent = stats.totalContent;
+            document.getElementById('featuredContent').textContent = stats.featured;
+            document.getElementById('totalViews').textContent = (stats.totalViews / 1000).toFixed(1) + 'K';
+            document.getElementById('categoriesCount').textContent = stats.categories;
+        }
+
+        function updateContentStats(stats) {
+            const contentStatsEl = document.getElementById('contentStats');
+            contentStatsEl.textContent = `📊 ${stats.totalContent} Items • ${(stats.totalViews / 1000).toFixed(1)}K Views`;
+        }
+
+        function displayContent(content) {
+            const grid = document.getElementById('contentGrid');
+            grid.innerHTML = '';
+
+            content.forEach(item => {
+                const contentCard = document.createElement('div');
+                contentCard.className = 'content-card fade-in';
+                
+                let metaInfo = '';
+                if (item.duration) metaInfo += `⏱️ ${item.duration}`;
+                if (item.images) metaInfo += `📸 ${item.images} images`;
+                if (item.readTime) metaInfo += `📖 ${item.readTime}`;
+                if (item.prepTime) metaInfo += `⏱️ ${item.prepTime}`;
+                if (item.servings) metaInfo += ` • 👥 ${item.servings} servings`;
+                
+                const viewsInfo = item.views ? `👁️ ${(item.views / 1000).toFixed(1)}K` : '';
+                const ratingInfo = item.rating ? `⭐ ${item.rating}` : '';
+                
+                contentCard.innerHTML = `
+                    ${item.featured ? '<div class="featured-badge">⭐ Featured</div>' : ''}
+                    <span class="content-icon">${item.thumbnail || item.icon || '🎬'}</span>
+                    <h3 class="content-title">${item.title || item.name}</h3>
+                    <p class="content-description">${item.description || item.summary}</p>
+                    <div class="content-meta">
+                        <span class="content-type">${item.type || item.category}</span>
+                        <div class="content-stats-mini">
+                            ${metaInfo}
+                            ${viewsInfo ? `<span>${viewsInfo}</span>` : ''}
+                            ${ratingInfo ? `<span>${ratingInfo}</span>` : ''}
+                        </div>
+                    </div>
+                    <div style="font-size: 0.8rem; color: #666; margin-bottom: 1rem;">
+                        <div>📍 ${item.region || 'East Asia'}</div>
+                        <div>📅 ${item.uploaded || item.publishDate || 'Recently added'}</div>
+                    </div>
+                    <button class="view-button" onclick="viewContent(${item.id})">
+                        ${getViewButtonText(item.type)}
+                    </button>
+                `;
+                
+                grid.appendChild(contentCard);
+            });
+        }
+
+        function displayCategories(categories) {
+            const grid = document.getElementById('categoriesGrid');
+            grid.innerHTML = '';
+
+            categories.forEach(category => {
+                const categoryCard = document.createElement('div');
+                categoryCard.className = 'category-card';
+                categoryCard.onclick = () => filterByCategory(category.name);
+                
+                categoryCard.innerHTML = `
+                    <span class="category-icon">${category.icon}</span>
+                    <div class="category-name">${category.name}</div>
+                    <div class="category-count">${category.count} items</div>
+                    <div class="category-description">${category.description}</div>
+                `;
+                
+                grid.appendChild(categoryCard);
+            });
+        }
+
+        function getViewButtonText(type) {
+            switch(type) {
+                case 'video': return '🎬 Watch Video';
+                case 'gallery': return '📸 View Gallery';
+                case 'recipe': return '👨‍🍳 View Recipe';
+                case 'article': return '📖 Read Article';
+                default: return '👁️ View Content';
+            }
+        }
+
+        async function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value.trim();
+            if (!searchTerm) {
+                showError('Please enter a search term');
+                return;
+            }
+
+            try {
+                document.getElementById('loadingMessage').style.display = 'flex';
+                document.getElementById('contentGrid').style.display = 'none';
+                
+                const response = await fetch(`/api/content/search?q=${encodeURIComponent(searchTerm)}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    allContent = data.data;
+                    displayContent(allContent);
+                    document.getElementById('loadingMessage').style.display = 'none';
+                    document.getElementById('contentGrid').style.display = 'grid';
+                    
+                    if (data.data.length === 0) {
+                        showError(`No content found for "${searchTerm}"`);
+                    } else {
+                        showSuccess(`Found ${data.data.length} items for "${searchTerm}"`);
+                    }
+                } else {
+                    showError('Search failed: ' + data.message);
+                }
+            } catch (error) {
+                showError('Search error: ' + error.message);
+            }
+        }
+
+        function handleSearchKeyPress(event) {
+            if (event.key === 'Enter') {
+                performSearch();
+            }
+        }
+
+        function filterByCategory(categoryName) {
+            const filteredContent = allContent.filter(item => 
+                item.category === categoryName || 
+                (item.tags && item.tags.includes(categoryName.toLowerCase()))
+            );
+            
+            displayContent(filteredContent);
+            showSuccess(`Showing ${filteredContent.length} items in ${categoryName}`);
+        }
+
+        function viewContent(contentId) {
+            // In a real app, this would navigate to the full content view
+            showSuccess(`Opening content ID: ${contentId} 🎬`);
+            
+            // Simulate content viewing
+            setTimeout(() => {
+                const viewButton = event.target;
+                viewButton.textContent = '✅ Viewed';
+                setTimeout(() => {
+                    viewButton.textContent = viewButton.textContent.replace('✅ Viewed', getViewButtonText(currentContentType));
+                }, 2000);
+            }, 100);
+        }
+
+        function scrollToStats() {
+            const statsBar = document.getElementById('statsBar');
+            if (statsBar && statsBar.style.display !== 'none') {
+                statsBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            document.getElementById('loadingMessage').style.display = 'none';
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // Add smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero');
+            const speed = 0.2;
+            
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * speed}px)`;
+            }
+        });
+
+        // Auto-refresh content every 5 minutes to stay updated
+        setInterval(() => {
+            loadStats();
+        }, 300000); // 5 minutes
+    </script>
+</body>
+</html>
